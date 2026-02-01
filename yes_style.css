@@ -1,0 +1,81 @@
+body {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+  margin: 0;
+  padding-top: 24px;
+  background-color: #f9e3e3;
+  font-family: Arial, sans-serif;
+}
+
+.container {
+  width: min(1000px, 92vw);   /* ⬅️ slightly narrower container */
+  text-align: center;
+}
+
+/* Header */
+.header_text {
+  font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+  color: #d32f2f;
+  margin-bottom: 12px;
+}
+
+/* ===== SCENE ===== */
+.scene {
+  position: relative;
+  width: 100%;
+  height: clamp(220px, 32vw, 340px);
+  margin-bottom: 12px;
+
+  background: transparent;
+  overflow: visible;
+
+  display: flex;
+  justify-content: center;     /* ⬅️ key change */
+  align-items: flex-end;
+  gap: clamp(80px, 14vw, 100px);
+ /* ⬅️ controls distance between you */
+}
+
+/* People images */
+.person img {
+  max-height: 300px;
+  width: auto;
+  object-fit: contain;
+  border-radius: 14px;
+}
+
+/* Bouquet animation */
+.bouquet {
+  position: absolute;
+  width: clamp(60px, 8vw, 90px);
+  bottom: 18%;
+  left: 35%;                   /* ⬅️ start closer */
+  transform: translateX(-50%);
+  animation: flyToHer 2s ease-in-out 0.3s forwards;
+}
+
+@keyframes flyToHer {
+  0% {
+    left: 35%;
+    bottom: 18%;
+    transform: translateX(-50%) rotate(-10deg);
+  }
+  50% {
+    bottom: 48%;
+    transform: translateX(-50%) rotate(10deg);
+  }
+  100% {
+    left: 65%;
+    bottom: 20%;
+    transform: translateX(-50%) rotate(5deg);
+  }
+}
+
+/* Gif */
+.gif_container img {
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+}
